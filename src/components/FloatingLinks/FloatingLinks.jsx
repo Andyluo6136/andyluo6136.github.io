@@ -32,11 +32,11 @@ function FloatingLinks() {
           className="floating-links__item"
           href={href}
           aria-label={label}
-          title={label}
           target={label === 'Email' ? undefined : '_blank'}
           rel={label === 'Email' ? undefined : 'noreferrer'}
         >
           <svg viewBox="0 0 24 24" aria-hidden="true">{icon}</svg>
+          <span className="floating-links__tooltip" aria-hidden="true">{label}</span>
         </a>
       ))}
     </nav>

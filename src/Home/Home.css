@@ -1,95 +1,19 @@
-@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap');
-
-.welcome-title {
-  font-family: 'Pixelify Sans', sans-serif;
-  font-size: 3.5rem;
-  font-weight: 700;
-  margin: 0 0 0.5rem 0;
-  text-shadow: 2px 2px 0px #82d1ee;
-  letter-spacing: 1.5px;
-  line-height: 1.2;
-}
-
-/* Floating & Continuous Bouncing Welcome Banner */
-.welcome-banner {
-  position: absolute;
-  top: 10%;
-  left: 50%;
-  text-align: center;
-  font-family: 'Pixelify Sans', sans-serif;
-  color: #13263e;
-  z-index: 20;
-  pointer-events: none;
-  
-  /* Run floatDown first, then run bounce continuously */
-  animation: 
-    floatDown 1s cubic-bezier(0.175, 0.885, 0.32, 1.27) forwards,
-    bounce 2s ease-in-out infinite 1s; 
-}
-
-.welcome-subtitle {
-  font-family: 'Pixelify Sans', sans-serif;
-  font-size: 1.35rem;
-  font-weight: 500;
+.home-link-list,
+.home-bullet-list {
   margin: 0;
-  color: #3b5998;
-  letter-spacing: 0.5px;
-  text-shadow: 1px 1px 0px #c4f0ff;
+  padding-left: 1.25rem;
+  line-height: 1.8;
 }
 
-.home-intro {
-  position: absolute;
-  right: 10%;
-  bottom: 6%;
-  left: 10%;
-  margin: 0;
-  color: #13263e;
-  font-family: 'Pixelify Sans', sans-serif;
-  font-size: 1.15rem;
-  font-weight: 500;
-  line-height: 1.5;
-  text-align: center;
-  letter-spacing: 0.5px;
-  text-shadow: 1px 1px 0 #82d1ee;
-  z-index: 4;
-  pointer-events: none;
+.home-link-list li,
+.home-bullet-list li {
+  margin-bottom: 0.35rem;
 }
 
-/* Keyframe animation for initial float down */
-@keyframes floatDown {
-  0% {
-    opacity: 0;
-    transform: translate(-50%, -60px);
-  }
-  100% {
-    opacity: 1;
-    transform: translate(-50%, 0);
-  }
+.home-link-list li::marker {
+  color: #2e7fa8;
 }
 
-@keyframes bounce {
-  0%, 100% {
-    transform: translate(-50%, 0);
-  }
-  50% {
-    transform: translate(-50%, -12px);
-  }
-}
-
-/* Responsive scaling for mobile devices */
-@media (max-width: 640px) {
-  .welcome-title {
-    font-size: 1.8rem;
-  }
-  .welcome-subtitle {
-    font-size: 1rem;
-  }
-
-  .home-intro {
-    right: 8%;
-    bottom: 8%;
-    left: 8%;
-    font-size: 0.85rem;
-    line-height: 1.4;
-  }
+.home-bullet-list li::marker {
+  color: #82d1ee;
 }

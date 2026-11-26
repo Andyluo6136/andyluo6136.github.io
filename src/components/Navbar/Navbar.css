@@ -1,52 +1,62 @@
 .navbar {
   position: sticky;
   top: 0;
-  z-index: 1000;
+  z-index: 100;
   width: 100%;
-  backdrop-filter: blur(12px);          /* Glass effect */
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(233, 246, 251, 0.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid rgba(19, 38, 62, 0.12);
 }
 
-/* Constrain width to match your .page-shell */
 .navbar-container {
-  width: min(1100px, calc(100% - 2rem));
+  width: min(42rem, calc(100% - 2rem));
   margin: 0 auto;
+  padding: 0.75rem 0;
   display: flex;
-  align-items: center;
   justify-content: center;
-  height: 4.5rem;
+  align-items: center;
+  gap: 0.5rem;
 }
 
-.navbar-logo {
-  font-size: 1.25rem;
-  font-weight: 700;
-  color: #941c1c;
+.navbar-link {
+  display: inline-block;
+  padding: 0.35rem 0.85rem;
+  font-family: 'Pixelify Sans', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   text-decoration: none;
+  color: #52708a;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  transition: color 160ms ease, background 160ms ease, transform 160ms ease;
 }
 
-.navbar-links {
-  display: flex;
-  gap: 2rem;
-  list-style: none;
-  margin: 0 auto;
-  padding: 0;
+.navbar-link:hover,
+.navbar-link:focus-visible {
+  color: #13263e;
+  background: rgba(255, 255, 255, 0.7);
 }
 
-.navbar-links NavLink {
-  color: rgba(247, 247, 248, 0.8);
-  text-decoration: none;
-  font-size: 1.5rem;
-  font-family: "montserrat";
-  transition: color 180ms ease;
+.navbar-link--active {
+  color: #13263e;
+  background: #ffffff;
+  border-color: #13263e;
+  box-shadow: 3px 3px 0 #82d1ee;
 }
 
-.navbar-links NavLink:hover {
-  color: #af3939;
+.navbar-link--active:hover {
+  background: #ffffff;
 }
 
-/* Hide navigation links on small mobile screens */
-@media (max-width: 640px) {
-  .navbar-links {
-    display: none;
+@media (max-width: 480px) {
+  .navbar-container {
+    width: calc(100% - 1rem);
+    gap: 0.2rem;
+  }
+
+  .navbar-link {
+    font-size: 1rem;
+    padding: 0.3rem 0.6rem;
   }
 }

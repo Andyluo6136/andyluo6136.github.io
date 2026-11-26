@@ -1,19 +1,29 @@
-import { NavLink } from 'react-router-dom'; // 1. Import NavLink
-import './Navbar.css'; 
+import { NavLink } from 'react-router-dom';
+import './Navbar.css';
 
-export function Navbar() {
+const links = [
+  { to: '/', label: 'Home' },
+  { to: '/about', label: 'About' },
+  { to: '/projects', label: 'Projects' },
+];
+
+export default function Navbar() {
   return (
     <header className="navbar">
-      <div className="navbar-container">
-        <nav>
-          <ul className="navbar-links">
-            <li><NavLink to="/">Home</NavLink></li>
-            <li><NavLink to="/about">About</NavLink></li>
-            <li><NavLink to="/blog">Blog</NavLink></li>
-            <li><NavLink to="/contact">Contact</NavLink></li>
-          </ul>
-        </nav>
-      </div>
+      <nav className="navbar-container" aria-label="Main navigation">
+        {links.map(({ to, label }) => (
+          <NavLink
+            key={to}
+            to={to}
+            end={to === '/'}
+            className={({ isActive }) =>
+              `navbar-link ${isActive ? 'navbar-link--active' : ''}`
+            }
+          >
+            {label}
+          </NavLink>
+        ))}
+      </nav>
     </header>
   );
 }
